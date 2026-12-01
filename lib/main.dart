@@ -11,6 +11,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
       home: const FinanceHome(),
     );
@@ -34,7 +35,7 @@ class _MyHomePageState extends State<MyHomePage> {
           Container(
             height: 150,
             width: double.infinity,
-            padding: EdgeInsets.only(left: 28, right: 28, top: 55),
+            padding: EdgeInsets.only(left: 28, right: 28, top: 150),
             decoration: BoxDecoration(
               color: Color(0xFF182438),
               borderRadius: BorderRadius.only(

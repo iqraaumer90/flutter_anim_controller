@@ -16,16 +16,37 @@ class _FinanceHomeState extends State<FinanceHome>
   late AnimationController controller;
   late Animation<double> animation;
 
+  late Animation<double> transactionAnimation;
+  late Animation<double> shoppingAnimation;
+  late Animation<double> salaryAnimation;
+  late Animation<double> foodAnimation;
+
   @override
   void initState() {
     super.initState();
 
     controller = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 1),
+      duration: const Duration(milliseconds: 2500),
     );
 
     animation = Tween<double>(begin: 0, end: 1).animate(controller);
+
+    transactionAnimation = Tween<double>(begin: 0, end: 1).animate(
+      CurvedAnimation(parent: controller, curve: const Interval(0.40, 0.55)),
+    );
+
+    shoppingAnimation = Tween<double>(begin: 0, end: 1).animate(
+      CurvedAnimation(parent: controller, curve: const Interval(0.55, 0.70)),
+    );
+
+    salaryAnimation = Tween<double>(begin: 0, end: 1).animate(
+      CurvedAnimation(parent: controller, curve: const Interval(0.70, 0.85)),
+    );
+
+    foodAnimation = Tween<double>(begin: 0, end: 1).animate(
+      CurvedAnimation(parent: controller, curve: const Interval(0.85, 1.0)),
+    );
 
     controller.forward();
   }
@@ -34,6 +55,22 @@ class _FinanceHomeState extends State<FinanceHome>
   void dispose() {
     controller.dispose();
     super.dispose();
+  }
+
+  Widget transactionEffect(Animation<double> effect, Widget child) {
+    return AnimatedBuilder(
+      animation: effect,
+      builder: (context, child) {
+        return Opacity(
+          opacity: effect.value,
+          child: Transform.translate(
+            offset: Offset(0, 30 - (30 * effect.value)),
+            child: child,
+          ),
+        );
+      },
+      child: child,
+    );
   }
 
   @override
@@ -47,7 +84,7 @@ class _FinanceHomeState extends State<FinanceHome>
           ),
         ),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 55, 20, 0),
+          padding: const EdgeInsets.fromLTRB(25, 80, 20, 0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -83,7 +120,6 @@ class _FinanceHomeState extends State<FinanceHome>
                       ),
                     ],
                   ),
-
                   GestureDetector(
                     onTap: () {
                       setState(() {
@@ -171,7 +207,7 @@ class _FinanceHomeState extends State<FinanceHome>
                 ),
               ),
 
-              const SizedBox(height: 8),
+              const SizedBox(height: 15),
 
               // Income and Expense
               Row(
@@ -188,7 +224,7 @@ class _FinanceHomeState extends State<FinanceHome>
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
                           color: isIncomeActive
-                              ? const Color.fromARGB(255, 106, 94, 114) // tap
+                              ? const Color.fromARGB(255, 106, 94, 114)
                               : const Color(0xFFE5EDE4),
                           borderRadius: BorderRadius.circular(20),
                         ),
@@ -219,9 +255,7 @@ class _FinanceHomeState extends State<FinanceHome>
                       ),
                     ),
                   ),
-
                   const SizedBox(width: 15),
-
                   Expanded(
                     child: Container(
                       padding: const EdgeInsets.all(16),
@@ -258,7 +292,7 @@ class _FinanceHomeState extends State<FinanceHome>
                 ],
               ),
 
-              const SizedBox(height: 14),
+              const SizedBox(height: 20),
 
               // Monthly Spending
               AnimatedScale(
@@ -300,9 +334,7 @@ class _FinanceHomeState extends State<FinanceHome>
                             ),
                           ],
                         ),
-
                         const SizedBox(height: 5),
-
                         Row(
                           children: [
                             Container(
@@ -322,9 +354,7 @@ class _FinanceHomeState extends State<FinanceHome>
                                 ),
                               ),
                             ),
-
                             const SizedBox(width: 15),
-
                             const Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -353,7 +383,7 @@ class _FinanceHomeState extends State<FinanceHome>
                 ),
               ),
 
-              const SizedBox(height: 7),
+              const SizedBox(height: 17),
 
               // Recent Transactions
               Column(
@@ -383,204 +413,216 @@ class _FinanceHomeState extends State<FinanceHome>
                   const SizedBox(height: 12),
 
                   // Coffee
-                  Row(
-                    children: [
-                      Container(
-                        height: 45,
-                        width: 45,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFE4EAE5),
-                          borderRadius: BorderRadius.circular(14),
+                  transactionEffect(
+                    transactionAnimation,
+                    Row(
+                      children: [
+                        Container(
+                          height: 45,
+                          width: 45,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFE4EAE5),
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: const Icon(
+                            Icons.local_cafe_outlined,
+                            color: Color(0xFF526A5B),
+                          ),
                         ),
-                        child: const Icon(
-                          Icons.local_cafe_outlined,
-                          color: Color(0xFF526A5B),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      const Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Coffee Shop',
-                              style: TextStyle(
-                                fontWeight: FontWeight.w600,
-                                color: Color(0xFF26352C),
+                        const SizedBox(width: 12),
+                        const Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Coffee Shop',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                  color: Color(0xFF26352C),
+                                ),
                               ),
-                            ),
-                            SizedBox(height: 3),
-                            Text(
-                              'Today, 10:30 AM',
-                              style: TextStyle(
-                                color: Color(0xFF8A918C),
-                                fontSize: 11,
+                              SizedBox(height: 3),
+                              Text(
+                                'Today, 10:30 AM',
+                                style: TextStyle(
+                                  color: Color(0xFF8A918C),
+                                  fontSize: 11,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
-                      const Text(
-                        '-\$8.50',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF9A5C55),
+                        const Text(
+                          '-\$8.50',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF9A5C55),
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
 
                   const SizedBox(height: 12),
 
                   // Shopping
-                  Row(
-                    children: [
-                      Container(
-                        height: 45,
-                        width: 45,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFE4EAE5),
-                          borderRadius: BorderRadius.circular(14),
+                  transactionEffect(
+                    shoppingAnimation,
+                    Row(
+                      children: [
+                        Container(
+                          height: 45,
+                          width: 45,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFE4EAE5),
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: const Icon(
+                            Icons.shopping_bag_outlined,
+                            color: Color(0xFF526A5B),
+                          ),
                         ),
-                        child: const Icon(
-                          Icons.shopping_bag_outlined,
-                          color: Color(0xFF526A5B),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      const Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Shopping',
-                              style: TextStyle(
-                                fontWeight: FontWeight.w600,
-                                color: Color(0xFF26352C),
+                        const SizedBox(width: 12),
+                        const Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Shopping',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                  color: Color(0xFF26352C),
+                                ),
                               ),
-                            ),
-                            SizedBox(height: 3),
-                            Text(
-                              'Yesterday, 4:20 PM',
-                              style: TextStyle(
-                                color: Color(0xFF8A918C),
-                                fontSize: 11,
+                              SizedBox(height: 3),
+                              Text(
+                                'Yesterday, 4:20 PM',
+                                style: TextStyle(
+                                  color: Color(0xFF8A918C),
+                                  fontSize: 11,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
-                      const Text(
-                        '-\$72.00',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF9A5C55),
+                        const Text(
+                          '-\$72.00',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF9A5C55),
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
 
                   const SizedBox(height: 12),
 
                   // Salary
-                  Row(
-                    children: [
-                      Container(
-                        height: 45,
-                        width: 45,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFE4EAE5),
-                          borderRadius: BorderRadius.circular(14),
+                  transactionEffect(
+                    salaryAnimation,
+                    Row(
+                      children: [
+                        Container(
+                          height: 45,
+                          width: 45,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFE4EAE5),
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: const Icon(
+                            Icons.account_balance_wallet_outlined,
+                            color: Color(0xFF526A5B),
+                          ),
                         ),
-                        child: const Icon(
-                          Icons.account_balance_wallet_outlined,
-                          color: Color(0xFF526A5B),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      const Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Salary',
-                              style: TextStyle(
-                                fontWeight: FontWeight.w600,
-                                color: Color(0xFF26352C),
+                        const SizedBox(width: 12),
+                        const Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Salary',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                  color: Color(0xFF26352C),
+                                ),
                               ),
-                            ),
-                            SizedBox(height: 3),
-                            Text(
-                              'Sep 15, 9:00 AM',
-                              style: TextStyle(
-                                color: Color(0xFF8A918C),
-                                fontSize: 11,
+                              SizedBox(height: 3),
+                              Text(
+                                'Sep 15, 9:00 AM',
+                                style: TextStyle(
+                                  color: Color(0xFF8A918C),
+                                  fontSize: 11,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
-                      const Text(
-                        '+\$2,500',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF526A5B),
+                        const Text(
+                          '+\$2,500',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF526A5B),
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
 
                   const SizedBox(height: 12),
 
                   // Food
-                  Row(
-                    children: [
-                      Container(
-                        height: 45,
-                        width: 45,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFE4EAE5),
-                          borderRadius: BorderRadius.circular(14),
+                  transactionEffect(
+                    foodAnimation,
+                    Row(
+                      children: [
+                        Container(
+                          height: 45,
+                          width: 45,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFE4EAE5),
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: const Icon(
+                            Icons.restaurant_outlined,
+                            color: Color(0xFF526A5B),
+                          ),
                         ),
-                        child: const Icon(
-                          Icons.restaurant_outlined,
-                          color: Color(0xFF526A5B),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      const Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Food & Dining',
-                              style: TextStyle(
-                                fontWeight: FontWeight.w600,
-                                color: Color(0xFF26352C),
+                        const SizedBox(width: 12),
+                        const Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Food & Dining',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                  color: Color(0xFF26352C),
+                                ),
                               ),
-                            ),
-                            SizedBox(height: 3),
-                            Text(
-                              'Today, 1:12 PM',
-                              style: TextStyle(
-                                color: Color(0xFF8A918C),
-                                fontSize: 11,
+                              SizedBox(height: 3),
+                              Text(
+                                'Today, 1:12 PM',
+                                style: TextStyle(
+                                  color: Color(0xFF8A918C),
+                                  fontSize: 11,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
-                      const Text(
-                        '-\$35.00',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF9A5C55),
+                        const Text(
+                          '-\$35.00',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF9A5C55),
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
 
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 20),
 
                   // Bottom Navigation
                   Container(
